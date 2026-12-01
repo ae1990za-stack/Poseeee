@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>TOUCH POS | نظام الكاشير</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><b>TOUCH POS</b><small>نظام نقاط البيع الذكي</small></div></div>
+    <div class="store-chip"><span class="live-dot"></span><span>فرع المعرض الرئيسي</span><span class="chev">⌄</span></div>
+    <nav>
+      <button class="nav active" data-page="sales"><span>▦</span> شاشة البيع</button>
+      <button class="nav" data-page="products"><span>▣</span> المنتجات والمخزون</button>
+      <button class="nav" data-page="orders"><span>▤</span> الفواتير والطلبات</button>
+      <button class="nav" data-page="reports"><span>▥</span> التقارير</button>
+      <button class="nav" data-page="settings"><span>⚙</span> الإعدادات</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="user"><div class="avatar">م</div><div><b>محمد أحمد</b><small>مدير النظام</small></div><span class="dots">•••</span></div><div class="offline"><i></i> يعمل محليًا – بدون إنترنت</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">الثلاثاء، 1 ديسمبر 2026</div><h1 id="pageTitle">شاشة البيع</h1></div><div class="top-actions"><div class="clock" id="clock">--:--</div><button class="icon-btn" title="التنبيهات">♧<em></em></button><button class="primary small" id="newSale">＋ عملية جديدة</button></div></header>
+    <section id="salesPage" class="page active">
+      <div class="stats-row">
+        <div class="stat"><span class="stat-icon purple">↗</span><div><small>مبيعات اليوم</small><strong id="todaySales">0.00 ج.م</strong><small class="positive">● مباشر</small></div></div>
+        <div class="stat"><span class="stat-icon blue">▤</span><div><small>عدد الفواتير</small><strong id="invoiceCount">0</strong><small class="muted">عملية بيع</small></div></div>
+        <div class="stat"><span class="stat-icon green">◈</span><div><small>متوسط الفاتورة</small><strong id="avgOrder">0.00 ج.م</strong><small class="muted">لهذا اليوم</small></div></div>
+        <div class="stat"><span class="stat-icon orange">◷</span><div><small>حالة النظام</small><strong>جاهز للبيع</strong><small class="positive">● قاعدة محلية</small></div></div>
+      </div>
+      <div class="workspace">
+        <section class="catalog panel">
+          <div class="section-head"><div><h2>المنتجات</h2><p>اختر منتجًا لإضافته إلى الفاتورة</p></div><button class="outline" id="addProductShortcut">＋ إضافة منتج</button></div>
+          <div class="searchbar"><span>⌕</span><input id="search" placeholder="ابحث باسم المنتج أو امسح الباركود..." autocomplete="off"><kbd>⌘ K</kbd></div>
+          <div class="category-list" id="categories">
+            <button class="category active" data-cat="الكل">الكل <b>12</b></button>
+            <button class="category" data-cat="مشروبات">مشروبات</button><button class="category" data-cat="ألبان">ألبان</button><button class="category" data-cat="مخبوزات">مخبوزات</button><button class="category" data-cat="بقالة">بقالة</button><button class="category" data-cat="منظفات">منظفات</button>
+          </div>
+          <div class="products-grid" id="productsGrid"></div>
+        </section>
+        <aside class="cart panel">
+          <div class="cart-head"><div><h2>الفاتورة الحالية</h2><p>رقم الطلب <b id="orderNo">#POS-0001</b></p></div><button class="clear" id="clearCart">مسح الكل</button></div>
+          <div class="customer"><div class="customer-icon">♙</div><div><b>عميل نقدي</b><small>عميل افتراضي</small></div><button class="plus">＋</button></div>
+          <div class="cart-columns"><span>المنتج</span><span>الكمية</span><span>الإجمالي</span></div>
+          <div class="cart-items" id="cartItems"><div class="empty"><div>🛒</div><b>السلة فارغة</b><small>اضغط على أي منتج لإضافته للفاتورة</small></div></div>
+          <div class="discount-row"><span>كود الخصم</span><div><input id="discountCode" placeholder="أدخل الكود"><button id="applyDiscount">تطبيق</button></div></div>
+          <div class="totals"><div><span>الإجمالي الفرعي</span><b id="subtotal">0.00 ج.م</b></div><div><span>الخصم</span><b id="discount">0.00 ج.م</b></div><div><span>الضريبة (14%)</span><b id="tax">0.00 ج.م</b></div><div class="grand"><span>الإجمالي المطلوب</span><strong id="total">0.00 <small>ج.م</small></strong></div></div>
+          <button class="checkout" id="checkout">إتمام عملية الدفع <span>←</span></button>
+          <div class="pay-hints"><span>▣ نقدي</span><span>▤ بطاقة</span><span>▥ محفظة</span></div>
+        </aside>
+      </div>
+    </section>
+    <section id="productsPage" class="page"><div class="panel page-panel"><div class="section-head"><div><h2>إدارة المنتجات</h2><p>إضافة المنتجات وتعديل الأسعار والمخزون</p></div><button class="primary" id="addProductBtn">＋ منتج جديد</button></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>القسم</th><th>الباركود</th><th>السعر</th><th>المخزون</th><th>إجراء</th></tr></thead><tbody id="productTable"></tbody></table></div></div></section>
+    <section id="ordersPage" class="page"><div class="panel page-panel"><div class="section-head"><div><h2>الفواتير والطلبات</h2><p>سجل عمليات البيع المحفوظة على هذا الجهاز</p></div></div><div class="table-wrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>عدد الأصناف</th><th>طريقة الدفع</th><th>الإجمالي</th><th>الفاتورة</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div></section>
+    <section id="reportsPage" class="page"><div class="report-grid"><div class="panel report-card"><small>إجمالي المبيعات المحفوظة</small><strong id="reportSales">0.00 ج.م</strong><p>إجمالي الفواتير المكتملة</p></div><div class="panel report-card"><small>عدد العمليات</small><strong id="reportCount">0</strong><p>عمليات بيع مكتملة</p></div><div class="panel report-card"><small>إجمالي المنتجات</small><strong id="reportProducts">12</strong><p>منتج في قاعدة البيانات</p></div></div><div class="panel page-panel"><h2>ملخص الأداء</h2><div class="bar-chart" id="chart"></div></div></section>
+    <section id="settingsPage" class="page"><div class="panel page-panel"><h2>إعدادات النظام</h2><div class="settings-grid"><label>اسم المتجر<input id="storeName" value="فرع المعرض الرئيسي"></label><label>نسبة الضريبة %<input id="taxRate" type="number" value="14" min="0" max="100"></label><label>العملة<select><option>جنيه مصري (ج.م)</option></select></label><label>مقاس الفاتورة<select><option>80mm</option><option>58mm</option><option>A4</option></select></label></div><button class="primary" id="saveSettings">حفظ الإعدادات</button><hr><h3>النسخ الاحتياطي</h3><p class="muted">احفظ نسخة من المنتجات والفواتير على جهازك أو استعد نسخة سابقة.</p><button class="outline" id="backup">تنزيل نسخة احتياطية JSON</button> <label class="outline upload">استعادة نسخة<input type="file" id="restore" accept=".json" hidden></label></div></section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body></html>
